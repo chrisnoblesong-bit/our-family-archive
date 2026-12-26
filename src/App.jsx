@@ -28,6 +28,20 @@ function normalize(data) {
   return base;
 }
 
+function Field({ title, description, value, onChange }) {
+  return (
+    <section className="field">
+      <label>{title}</label>
+      <p className="field-description">{description}</p>
+      <textarea
+        value={value || ""}
+        onChange={e => onChange(e.target.value)}
+        placeholder="이곳에 자유롭게 기록해 보세요."
+      />
+    </section>
+  );
+}
+
 export default function App() {
   const currentYear = new Date().getFullYear();
   const [year, setYear] = useState(currentYear);
@@ -142,20 +156,6 @@ export default function App() {
       ...old,
       [group]: { ...old[group], [field]: value }
     }));
-  }
-
-  function Field({ title, description, value, onChange }) {
-    return (
-      <section className="field">
-        <label>{title}</label>
-        <p className="field-description">{description}</p>
-        <textarea
-          value={value || ""}
-          onChange={e => onChange(e.target.value)}
-          placeholder="이곳에 자유롭게 기록해 보세요."
-        />
-      </section>
-    );
   }
 
   function addYear() {
